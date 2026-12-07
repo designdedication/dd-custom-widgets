@@ -1,0 +1,157 @@
+.dd-ba-container {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+}
+
+.dd-ba-image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.dd-ba-image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+.dd-ba-before {
+	z-index: 10;
+}
+
+.dd-ba-after {
+	z-index: 20;
+}
+
+.dd-ba-container.dd-ba-horizontal .dd-ba-after {
+	clip-path: inset(0 calc(100% - var(--ba-offset, 50%)) 0 0);
+}
+
+.dd-ba-container.dd-ba-vertical .dd-ba-after {
+	clip-path: inset(0 0 calc(100% - var(--ba-offset, 50%)) 0);
+}
+
+.dd-ba-label {
+	position: absolute;
+	z-index: 30;
+	padding: 6px 12px;
+	background-color: rgba(0, 0, 0, 0.6);
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 500;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+	border-style: none;
+}
+
+.dd-ba-label-before {
+	bottom: 15px;
+	left: 15px;
+}
+
+.dd-ba-label-after {
+	bottom: 15px;
+	right: 15px;
+}
+
+.dd-ba-container.dd-ba-vertical .dd-ba-label-before {
+	top: 15px;
+	left: 15px;
+	bottom: auto;
+}
+
+.dd-ba-container.dd-ba-vertical .dd-ba-label-after {
+	bottom: 15px;
+	left: 15px;
+	right: auto;
+}
+
+.dd-ba-handle {
+	position: absolute;
+	z-index: 40;
+}
+
+.dd-ba-container.dd-ba-horizontal .dd-ba-handle {
+	top: 0;
+	bottom: 0;
+	width: 44px;
+	left: var(--ba-offset, 50%);
+	transform: translateX(-50%);
+	cursor: ew-resize;
+}
+
+.dd-ba-container.dd-ba-vertical .dd-ba-handle {
+	left: 0;
+	right: 0;
+	height: 44px;
+	top: var(--ba-offset, 50%);
+	transform: translateY(-50%);
+	cursor: ns-resize;
+}
+
+.dd-ba-handle::before {
+	content: '';
+	position: absolute;
+	background-color: #ffffff;
+}
+
+.dd-ba-container.dd-ba-horizontal .dd-ba-handle::before {
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.dd-ba-container.dd-ba-vertical .dd-ba-handle::before {
+	left: 0;
+	right: 0;
+	height: 2px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.dd-ba-handle-button {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 40px;
+	height: 40px;
+	background-color: #ffffff;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+	color: #333333;
+	pointer-events: none;
+}
+
+.dd-ba-handle-button svg,
+.dd-ba-handle-button i {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.dd-ba-arrow {
+	position: absolute;
+}
+
+.dd-ba-arrow-left { transform: translateX(-4px); }
+.dd-ba-arrow-right { transform: translateX(4px); }
+.dd-ba-arrow-up { transform: translateY(-4px); }
+.dd-ba-arrow-down { transform: translateY(4px); }

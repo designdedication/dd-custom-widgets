@@ -1,0 +1,125 @@
+.dd-featured-card-wrapper {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	overflow: hidden;
+	width: 100%;
+}
+
+.dd-featured-card-bg {
+	position: absolute;
+	top: 0; left: 0; right: 0; bottom: 0;
+	background-size: cover;
+	background-position: center;
+	z-index: 1;
+	transition: transform 0.4s ease;
+}
+
+.dd-featured-card-wrapper:hover .dd-featured-card-bg {
+	transform: scale(1.05);
+}
+
+.dd-featured-card-overlay {
+	position: absolute;
+	top: 0; left: 0; right: 0; bottom: 0;
+	z-index: 2;
+	transition: background-color 0.4s ease;
+}
+
+.dd-featured-card-panel {
+	position: relative;
+	z-index: 3;
+	width: 100%;
+}
+
+.dd-featured-card-title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 15px;
+	padding: 12px 16px;
+}
+
+.dd-featured-card-title {
+	margin: 0;
+	flex-grow: 1;
+	line-height: 1.2;
+}
+
+.dd-featured-card-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.4s ease;
+	flex-shrink: 0;
+}
+
+.dd-featured-card-icon svg {
+	width: 1em;
+	height: 1em;
+}
+
+.dd-featured-card-reveal {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.4s ease-out;
+}
+
+.dd-featured-card-reveal-inner {
+	overflow: hidden;
+	padding: 0 16px;
+	transition: padding 0.4s ease-out;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.dd-featured-card-desc {
+	margin: 0;
+}
+
+.dd-featured-card-desc p {
+	margin: 0 0 10px 0;
+}
+
+.dd-featured-card-desc p:last-child {
+	margin-bottom: 0;
+}
+
+.dd-featured-card-button {
+	display: inline-block;
+	padding: 8px 16px;
+	text-decoration: none;
+	width: fit-content;
+}
+
+.dd-featured-card-wrapper:hover .dd-featured-card-reveal {
+	grid-template-rows: 1fr;
+}
+
+.dd-featured-card-wrapper:hover .dd-featured-card-reveal-inner {
+	padding-bottom: 16px;
+}
+
+/* Icon position variants */
+.dd-featured-card-icon-pos-left .dd-featured-card-icon {
+	order: -1;
+}
+
+.dd-featured-card-icon-pos-top .dd-featured-card-title-row {
+	flex-direction: column;
+}
+
+.dd-featured-card-icon-pos-top .dd-featured-card-icon {
+	order: -1;
+}
+
+/* Reset any inherited gradient before Elementor's hover-state background rule applies,
+   so switching from a gradient (Normal) to a solid color (Hover) doesn't leave the
+   old gradient visually stuck underneath. Elementor's own generated hover rule for
+   this property (when Hover is also set to gradient) loads after this stylesheet and
+   will correctly override it. */
+.dd-featured-card-button:hover {
+	background-image: none;
+}

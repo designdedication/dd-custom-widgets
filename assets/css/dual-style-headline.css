@@ -1,0 +1,44 @@
+.elementor-widget-dd_dual_style_headline .elementor-widget-container {
+	padding: 0;
+}
+
+.dd-dsh-container {
+	display: block;
+	margin: 0;
+	margin-block-start: 0;
+	margin-block-end: 0;
+	padding: 0;
+}
+
+.dd-dsh-word, .dd-dsh-accent {
+	display: inline-block;
+}
+
+.dd-dsh-accent {
+	transition: color 0.3s ease;
+}
+
+.dd-dsh-anim-fade .dd-dsh-word,
+.dd-dsh-anim-slide-up .dd-dsh-word,
+.dd-dsh-anim-slide-down .dd-dsh-word {
+	opacity: 0;
+	will-change: transform, opacity;
+}
+
+.dd-dsh-anim-slide-up .dd-dsh-word {
+	transform: translateY(20px);
+}
+
+.dd-dsh-anim-slide-down .dd-dsh-word {
+	transform: translateY(-20px);
+}
+
+.dd-dsh-container.is-animated .dd-dsh-word {
+	opacity: 1;
+	transform: translateY(0);
+	transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.dd-dsh-anim-word.is-animated .dd-dsh-word {
+	transition-delay: calc(var(--dsh-index, 0) * var(--dsh-stagger-delay, 100ms));
+}

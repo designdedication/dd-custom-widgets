@@ -1,0 +1,88 @@
+.dd-marquee-container {
+	--dd-marquee-gap: 32px;
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	user-select: none;
+	width: 100%;
+}
+
+.dd-marquee-vertical.dd-marquee-container {
+	height: 60vh;
+}
+
+.dd-marquee-track-wrapper {
+	display: flex;
+	align-items: center;
+	gap: var(--dd-marquee-gap);
+	max-height: 100%;
+}
+
+.dd-marquee-vertical .dd-marquee-track-wrapper {
+	flex-direction: column;
+	width: 100%;
+}
+
+.dd-marquee-track {
+	display: flex;
+	align-items: center;
+	gap: var(--dd-marquee-gap);
+	will-change: transform;
+	animation-name: dd-marquee-horizontal;
+	animation-duration: 20s;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	animation-play-state: running;
+}
+
+.dd-marquee-vertical .dd-marquee-track {
+	flex-direction: column;
+	width: 100%;
+	animation-name: dd-marquee-vertical;
+}
+
+.dd-marquee-reverse .dd-marquee-track {
+	animation-direction: reverse;
+}
+
+.dd-marquee-pause-on-hover:hover .dd-marquee-track {
+	animation-play-state: paused;
+}
+
+.dd-marquee-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	white-space: nowrap;
+}
+
+.dd-marquee-text {
+	margin: 0;
+	white-space: nowrap;
+}
+
+.dd-marquee-text a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.dd-marquee-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.dd-marquee-icon svg {
+	width: 1em;
+	height: 1em;
+}
+
+@keyframes dd-marquee-horizontal {
+	to { transform: translateX(calc(-100% - var(--dd-marquee-gap))); }
+}
+
+@keyframes dd-marquee-vertical {
+	to { transform: translateY(calc(-100% - var(--dd-marquee-gap))); }
+}
